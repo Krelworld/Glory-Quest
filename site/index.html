@@ -42,7 +42,7 @@
   #cineCap { position: absolute; left: 50%; bottom: 3vh; transform: translateX(-50%); z-index: 4; color: #fff; font: 800 22px/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0; transition: opacity 0.3s; pointer-events: none; text-shadow: 0 2px 0 #000; }
   body.cine #cineCap { opacity: 1; }
   /* A cut-away (playScene) is watched, not played: nothing to press but the picture. */
-  body.scene #controls, body.scene #lookBtn, body.scene #hint, body.scene #ideaChip { visibility: hidden; }
+  body.scene #controls, body.scene #lookBtn, body.scene #hint, body.scene #ideaChip, body.scene #itemCard, body.cine #itemCard { visibility: hidden; }
   /* The film after the whistle (afterparty.ts): the only writing is what the commentators say, and it stays
      readable over the dark as they hand back to the studio. */
   body.after #ticker { z-index: 6; }
@@ -636,6 +636,10 @@
   .ware.poor .pr { background: #3a3a44; color: var(--warn); }
   .ware.poor .pr::before { content: "NEED "; }
   .ware:active { background: #1d2d4b; }
+  /* The two stations: the whole tile is the button, and looks it (critic, round 2: only the small chip looked pressable). */
+  #sheet .ware[data-stock], #sheet .ware[data-plant] { border: 2px solid #4a505c; border-radius: 6px; box-shadow: 0 3px 0 #000; }
+  #sheet .ware[data-stock] .pr, #sheet .ware[data-plant] .pr { justify-self: stretch; text-align: center; }
+  #sheet .ware[data-stock]:active, #sheet .ware[data-plant]:active { transform: translateY(2px); box-shadow: 0 1px 0 #000; border-color: #f2c94c; }
   .item.bagged { display: grid; grid-template-columns: 40px 1fr; column-gap: 10px; align-items: center; }
   .item.bagged .col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .item.bagged .row { grid-column: 1 / 3; }
@@ -712,6 +716,23 @@
   /* The pipes' sheets carry their pipe's colour: HOME blue, VISITORS red, as on the plant's plates. */
   #sheet h2.pipe-home { background: #1b3a8a; color: #ffffff; }
   #sheet h2.pipe-away { background: #c8102e; color: #ffffff; }
+  #chainStrap { transition: opacity .25s; } #chainStrap.hushed { opacity: 0; }
+  /* The stations (plant, ball machine): big targets, one sheet each. */
+  .pcols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 8px; }
+  .pcol { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .pcol h3 { margin: 0; padding: 8px 8px 7px; font: 800 17px/1 var(--display); letter-spacing: .04em; color: #fff; border: 2px solid #000; }
+  .pcol h3 small { display: block; margin-top: 4px; font: 600 11px/1.2 var(--body); letter-spacing: 0; text-transform: none; opacity: .9; }
+  .pcol h3.pipe-home { background: #1b3a8a; } .pcol h3.pipe-away { background: #c8102e; }
+  .pcol .ware { min-height: 64px; width: 100%; }
+  .pcol p.dim { margin: 4px 2px; font-size: 13px; }
+  .sheet .pcol button.ware, .sheet > button.ware { display: grid; grid-template-columns: 40px 1fr; column-gap: 8px; align-items: center; text-align: left; text-transform: none; }
+  .feed { display: flex; align-items: center; gap: 8px; margin: 4px 0 10px; }
+  .feed small { font: 700 11px/1 var(--body); color: #b9b3a2; text-transform: uppercase; letter-spacing: .06em; margin-right: 4px; }
+  .feed u { width: 46px; height: 46px; display: grid; place-items: center; border: 2px dashed #4a4a58; border-radius: 8px; text-decoration: none; font: 700 10px/1 var(--body); color: #8a8a96; }
+  .feed u.on { border: 2px solid var(--gold, #f2c94c); background: #1d2d4b; }
+  .feed u.gone { border-style: solid; }
+  #sheet button.lever { width: 100%; min-height: 56px; margin-top: 10px; font-size: 18px; }
+  #sheet button.lever[disabled] { opacity: .45; }
   .ware .nm { font-family: var(--body) !important; }
   #cineCap { font-family: var(--display) !important; font-size: 26px; text-shadow: 3px 3px 0 #000; width: max-content; max-width: 92vw; text-align: center; }
   @media (max-width: 520px) { #cineCap { font-size: 15px; line-height: 1.3; } }
@@ -742,6 +763,13 @@
   #sc { font-size: 21px !important; padding: 0 7px !important; }
   #score .clock { font-size: 16px !important; padding: 0 7px !important; }
   #right { gap: 10px; }
+  /* (Past ten minutes the clock is a character wider and the row broke in two, the money under the score: the match
+     audit, 4 Dec. Tighter by a few pixels on a phone, and no phone button while he's playing or refereeing.) */
+  @media (max-width: 430px) {
+    #sc0, #sc1, #sc, #score .clock { padding: 0 5px !important; }
+    #right { gap: 7px; }
+  }
+  body.fbmode #phoneBtn, body.refmode #phoneBtn { display: none !important; }
   #right button { min-width: 32px; min-height: 32px; height: 32px; padding: 0 7px; font-size: 16px !important; position: relative; }
   /* (A thumb-sized place to press round each, bigger than what you see.) */
   #right button::before { content: ""; position: absolute; inset: -6px -4px; }
@@ -866,6 +894,11 @@
   .sheet .tabs .x { min-width: 44px; padding: 0; font: 400 20px/1 var(--body) !important; color: #8f9bab; }
   /* Pockets. */
   .sheet .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .sheet .tiles.strip { grid-template-columns: none; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: calc((100% - 24px) / 4.4); /* (a fifth column peeks in at the edge: it reads as something you swipe. Critic, 4 Dec) */ overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding: 4px 0 6px; scrollbar-width: none; }
+  .sheet .tiles.strip::-webkit-scrollbar { display: none; }
+  .sheet .tiles.strip .tile { scroll-snap-align: start; }
+  .sheet .tiles .tile.none { pointer-events: none; }
+  .sheet .tiles .tile.none .ico { background: none; box-shadow: inset 0 0 0 1px #1f2731 !important; }
   .sheet .tiles .tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0; min-height: 96px; padding: 0; text-transform: none; letter-spacing: 0; }
   .sheet .tiles .tile .ico { width: 44px; height: 44px; padding: 9px; box-sizing: content-box; border-radius: 10px; background: radial-gradient(circle at 50% 35%, #232c39, #0a0d12 78%); box-shadow: inset 0 0 0 1px #2a3442, inset 0 6px 10px rgba(0,0,0,.5) !important; }
   .sheet .tiles .tile b { margin-top: 5px; font: 600 11.5px/1.15 var(--body); color: #d9dee6; text-align: center; max-width: 100%; }
@@ -1048,7 +1081,7 @@
       </ul>
       <p>Nobody will tell you how. Listen, watch, and try things. What you pick up and overhear is kept under <b>Ideas</b>, in your bag.</p>
       <div class="row"><button id="start" class="primary">Start</button></div>
-      <p style="margin-top:8px;opacity:.55;font:500 11px system-ui,sans-serif;text-align:center">Build 2026-12-04 11:43 UTC</p>
+      <p style="margin-top:8px;opacity:.55;font:500 11px system-ui,sans-serif;text-align:center">Build 2026-12-04 16:18 UTC</p>
     </div>
   </div>
 
@@ -1082,5 +1115,5 @@
     </div>
   </div>
 </div>
-<script src="game.js?v=2ccfec15bb"></script>
+<script src="game.js?v=81f3ceeedf"></script>
 </body></html>
