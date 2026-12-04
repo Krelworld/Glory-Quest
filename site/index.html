@@ -42,7 +42,7 @@
   #cineCap { position: absolute; left: 50%; bottom: 3vh; transform: translateX(-50%); z-index: 4; color: #fff; font: 800 22px/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0; transition: opacity 0.3s; pointer-events: none; text-shadow: 0 2px 0 #000; }
   body.cine #cineCap { opacity: 1; }
   /* A cut-away (playScene) is watched, not played: nothing to press but the picture. */
-  body.scene #controls, body.scene #lookBtn, body.scene #hint { visibility: hidden; }
+  body.scene #controls, body.scene #lookBtn, body.scene #hint, body.scene #ideaChip { visibility: hidden; }
   /* The film after the whistle (afterparty.ts): the only writing is what the commentators say, and it stays
      readable over the dark as they hand back to the studio. */
   body.after #ticker { z-index: 6; }
@@ -53,14 +53,6 @@
   #hurt { position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: 0; box-shadow: inset 0 0 120px 40px rgba(170, 0, 0, 0.75); }
   #hurt.on { animation: hurt 0.45s ease-out; }
   @keyframes hurt { 0% { opacity: 1; } 100% { opacity: 0; } }
-  /* The toilet stall close-up. */
-  #stall { position: absolute; inset: 0; z-index: 5; background: #050505; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  #stall canvas { image-rendering: pixelated; image-rendering: crisp-edges; max-width: 100%; max-height: 100%; aspect-ratio: 400 / 240; width: auto; height: 100%; }
-  #stall.shake canvas { animation: stallshake 0.35s linear; }
-  @keyframes stallshake { 0%,100% { transform: translate(0,0); } 20% { transform: translate(-8px,4px); } 40% { transform: translate(7px,-5px); } 60% { transform: translate(-5px,-3px); } 80% { transform: translate(4px,3px); } }
-  #stallCap { position: absolute; left: 50%; transform: translateX(-50%); top: max(14px, env(safe-area-inset-top)); max-width: 80%; background: var(--night); color: var(--ink); font: 600 17px/1.3 var(--display); padding: 8px 14px; border-left: 4px solid #e879f9; }
-  #stallBtns { position: absolute; bottom: max(12px, env(safe-area-inset-bottom)); left: 0; right: 0; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; padding: 0 12px; }
-  #stallBtns button.red { background: var(--red, #d7263d); }
   /* No browser zoom, ever: double-tapping to walk must never zoom the page (iOS Safari). */
   html, body { touch-action: none; -webkit-text-size-adjust: 100%; }
   button, input, textarea, .panel, #todo, #ring, #sheet { touch-action: manipulation; }
@@ -103,6 +95,7 @@
   @keyframes pulse { 50% { filter: brightness(1.35); } }
   /* Tap a person: a ring of icon buttons round them (the Sims Mobile / Don't Starve way), not a list. */
   #ring { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 70; pointer-events: none; }
+  #ring .says { position: absolute; width: max-content; max-width: min(240px, 62vw); padding: 4px 8px; font: 600 12px/1.25 var(--plain, system-ui), sans-serif; color: #f3ecd6; background: rgba(8,9,12,.86); border-left: 2px solid #f2c94c; text-align: left; text-wrap: balance; pointer-events: none; }
   #ring .rb { position: absolute; width: 54px; height: 54px; margin: -27px 0 0 -27px; padding: 0; min-width: 0; min-height: 0; border-radius: 50%;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; pointer-events: auto;
     background: var(--night); border: 3px solid #000; box-shadow: 0 3px 0 rgba(0,0,0,.45), inset 0 0 0 2px rgba(255,255,255,.08); animation: pop .14s ease-out both; }
@@ -190,6 +183,9 @@
   body.coked #cokeFx { animation: cokePulse .42s ease-out infinite; }
   @keyframes cokePulse { 0% { opacity: .9; transform: scale(1.0); } 35% { opacity: .25; transform: scale(1.012); } 100% { opacity: .1; transform: scale(1.0); } }
   #cokeFx.rush { animation: cokeRush .7s ease-out 1 !important; }
+  /* Ultra violence (the seconds after a line: the world slow, him not): the edges close in red and stay. */
+  body.ultra #cokeFx { animation: ultraEdge .9s ease-in-out infinite; background: radial-gradient(ellipse at center, transparent 42%, rgba(255,60,80,.18) 60%, rgba(150,0,20,.72) 100%); }
+  @keyframes ultraEdge { 0%, 100% { opacity: 1; } 50% { opacity: .72; } }
   @keyframes cokeRush { 0% { opacity: 1; background: rgba(255,255,255,.85); } 100% { opacity: 0; } }
   #lineBtn { position: fixed; right: calc(max(12px, env(safe-area-inset-right, 0px)) + 4px); bottom: calc(max(12px, env(safe-area-inset-bottom, 0px)) + 190px); z-index: 8; font: 800 15px/1 var(--display); letter-spacing: .04em; text-transform: uppercase; padding: 12px 16px; min-height: 48px; background: #fff; color: #111; border: 3px solid #000; box-shadow: 4px 4px 0 rgba(0,0,0,.6); animation: lineNag .6s ease-in-out infinite alternate; }
   #lineBtn i { font-style: normal; display: inline-block; margin-left: 6px; padding: 2px 6px; background: #111; color: #fff; }
@@ -259,6 +255,8 @@
   #itemCard { position: absolute; left: 50%; bottom: calc(max(14px, env(safe-area-inset-bottom, 0px)) + 150px); transform: translateX(-50%); z-index: 6; pointer-events: none; display: flex; align-items: center; gap: 10px; width: min(360px, calc(100% - 32px));
     padding: 9px 12px; background: #f3ecd6; color: #2a2418; border: 3px solid #000; box-shadow: 4px 4px 0 rgba(0,0,0,.55); text-align: left; }
   #itemCard[hidden] { display: none; }
+  /* Health only once it's been touched (4 Dec, noise at the start: a full green bar says nothing). */
+  #hp.full:not(.hit) { visibility: hidden; }
   /* An idea (a way in, a way at the match) just had: pressed, the bag opens at Ideas. Left-hand edge, clear of the thumb. */
   #ideaChip { position: absolute; left: max(8px, env(safe-area-inset-left, 0px)); bottom: calc(max(14px, env(safe-area-inset-bottom, 0px)) + 196px); z-index: 6; display: flex; align-items: center; gap: 8px;
     min-height: 44px; max-width: min(230px, calc(100% - 120px)); padding: 5px 12px 5px 6px; background: #f3ecd6; color: #2a2418; border: 3px solid #000; border-radius: 0; box-shadow: 4px 4px 0 rgba(0,0,0,.55); text-align: left; text-transform: none; letter-spacing: 0; }
@@ -285,6 +283,7 @@
   #itemCard span { display: block; margin-top: 3px; font: 600 14px/1.25 var(--body); }
   #itemCard small { display: block; margin-top: 4px; font: 600 11px/1.2 var(--body); color: #6b5f45; }
   #itemCard.in { animation: itemIn 5.2s ease both; }
+  #itemCard.in.look { animation: itemIn 8s ease both; }
   #itemCard .bulb.rule { background: #7dffa8; }
   #itemCard .pbs { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; margin-top: 4px; }
   #itemCard .pb { position: relative; display: block; height: 15px; background: #d8ceb2; border: 1px solid #000; }
@@ -366,6 +365,7 @@
   #plan u { text-decoration: none; white-space: nowrap; }
   #plan u.now { color: #f2c94c; } #plan u.done { color: #7fc98f; }
   #plan span { display: block; margin-top: 3px; font: 700 15px/1.2 var(--body); text-transform: none; letter-spacing: 0; }
+  #plan span.tip { color: #ffd23f; }
   #plan em { display: block; margin-bottom: 4px; font: 800 11px/1.1 var(--display); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: #fff; opacity: .75; }
   #plan.big { padding: 9px 12px 10px; }
   #plan.big b { flex-direction: column; font-size: 19px; letter-spacing: .03em; color: #f4efe0; }
@@ -631,6 +631,7 @@
   .ware .tip { grid-column: 1 / 3; margin-top: 5px; font: 500 12px/1.25 system-ui, sans-serif; color: #b9b3a2; letter-spacing: 0; text-transform: none; }
   .ware .pr { justify-self: start; margin-top: 4px; padding: 5px 9px 4px; background: var(--red, #c81e32); color: #fff; border: 2px solid #000; box-shadow: 2px 2px 0 rgba(0,0,0,.5); font: 800 15px/1 var(--display); }
   .ware .pr::before { content: "BUY "; font-size: 12px; letter-spacing: .06em; }
+  .ware.swap .pr::before { content: ""; }
   .ware.poor { opacity: 0.55; }
   .ware.poor .pr { background: #3a3a44; color: var(--warn); }
   .ware.poor .pr::before { content: "NEED "; }
@@ -698,7 +699,7 @@
     --night: #141a24; --night2: #1d2533; --rule: #000;
   }
   body { font: 500 15px/1.35 var(--body); }
-  button, .panel, #sheet, #ticker > *, #hint, #toast, #speed, #stallCap, .ware, #bug > * {
+  button, .panel, #sheet, #ticker > *, #hint, #toast, #speed, .ware, #bug > * {
     box-shadow: 0 0 0 2px #000, inset 2px 2px 0 rgba(255,255,255,0.16), inset -2px -2px 0 rgba(0,0,0,0.5) !important;
   }
   button { font: 700 16px/1 var(--display) !important; letter-spacing: 0.05em; border-bottom: 0 !important; background: var(--night2); text-shadow: 2px 2px 0 #000; }
@@ -708,10 +709,12 @@
   h2, h3, .tag, .eyebrow { font-family: var(--display) !important; letter-spacing: 0.02em; }
   #sheet { background: #10151e !important; image-rendering: pixelated; }
   #sheet h2 { background: #f5c400; color: #141414; text-shadow: none; padding: 8px 12px; }
+  /* The pipes' sheets carry their pipe's colour: HOME blue, VISITORS red, as on the plant's plates. */
+  #sheet h2.pipe-home { background: #1b3a8a; color: #ffffff; }
+  #sheet h2.pipe-away { background: #c8102e; color: #ffffff; }
   .ware .nm { font-family: var(--body) !important; }
   #cineCap { font-family: var(--display) !important; font-size: 26px; text-shadow: 3px 3px 0 #000; width: max-content; max-width: 92vw; text-align: center; }
   @media (max-width: 520px) { #cineCap { font-size: 15px; line-height: 1.3; } }
-  #stallCap { font-family: var(--body) !important; border-left-width: 6px; }
   /* Running text in the readable pixel face; labels and buttons in the blocky one. */
   #ticker .txt, #where, #hint, #toast, #sheet p, .ware .nm, #intro p, #intro li, #ending p { font-family: var(--body) !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; }
   #ticker .txt { font-size: 17px !important; }
@@ -722,7 +725,7 @@
      a 44-point target through an invisible margin round it. Running text is in a plain face (Barlow), the
      blocky pixel face is kept for labels. Borders are one thin line, not a bevel. */
   :root { --plain: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  button, .panel, #sheet, #ticker > *, #hint, #toast, #speed, #stallCap, .ware, #bug > * {
+  button, .panel, #sheet, #ticker > *, #hint, #toast, #speed, .ware, #bug > * {
     box-shadow: 0 0 0 1px #000, inset 1px 1px 0 rgba(255,255,255,0.12) !important;
   }
   button:active { box-shadow: 0 0 0 1px #000, inset 1px 1px 0 rgba(0,0,0,0.5) !important; }
@@ -777,6 +780,7 @@
   #itemCard .bulb { width: 28px; height: 28px; font-size: 20.5px; border-width: 2px; }
   #itemCard b { font-size: 13.5px; } #itemCard span { margin-top: 2px; font: 600 12px/1.25 var(--plain); } #itemCard small { font: 600 10px/1.2 var(--plain); }
   #itemCard.in { animation: noteIn 5.2s ease both; }
+  #itemCard.in.look { animation: noteIn 8s ease both; }
   #toast { padding: 4px 10px 4px 6px; gap: 8px; border-left-width: 3px; }
   #toast .ico { width: 28px; height: 28px; }
   #toast small { font-size: 11px; } #toast span { font: 700 13px/1.1 var(--plain) !important; }
@@ -990,10 +994,6 @@
   </div>
   <div id="hurt"></div><div id="fightEdge"></div><div id="skipStrap" hidden>SKIPPING TO KICK-OFF<small>tap to stop</small></div>
   <div class="lb" id="lbTop"></div><div class="lb" id="lbBot"></div><div id="cineCap"></div>
-  <div id="stall" hidden>
-    <canvas id="stallCv" width="400" height="240"></canvas>
-    <div id="stallCap" hidden></div>
-    <div id="stallBtns"></div>
   </div>
   <div id="ticker" class="float"></div>
   <div id="hint" class="float panel" hidden></div>
@@ -1048,7 +1048,7 @@
       </ul>
       <p>Nobody will tell you how. Listen, watch, and try things. What you pick up and overhear is kept under <b>Ideas</b>, in your bag.</p>
       <div class="row"><button id="start" class="primary">Start</button></div>
-      <p style="margin-top:8px;opacity:.55;font:500 11px system-ui,sans-serif;text-align:center">Build 2026-12-04 01:33 UTC</p>
+      <p style="margin-top:8px;opacity:.55;font:500 11px system-ui,sans-serif;text-align:center">Build 2026-12-04 11:43 UTC</p>
     </div>
   </div>
 
@@ -1082,5 +1082,5 @@
     </div>
   </div>
 </div>
-<script src="game.js?v=22a022d690"></script>
+<script src="game.js?v=2ccfec15bb"></script>
 </body></html>
